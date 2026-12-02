@@ -1,0 +1,119 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "cbaa589a-671a-465f-9dad-c5193ad9bcf9",
+  "prevId": "662d0f3f-49a7-4bd4-9e06-aa1bfc5a1125",
+  "tables": {
+    "artists": {
+      "name": "artists",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "bio": {
+          "name": "bio",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "cities": {
+          "name": "cities",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "embedding": {
+          "name": "embedding",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "genres": {
+          "name": "genres",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "image_path": {
+          "name": "image_path",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "lineup": {
+          "name": "lineup",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "moods": {
+          "name": "moods",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "summary": {
+          "name": "summary",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "cities_json_array": {
+          "name": "cities_json_array",
+          "value": "json_valid(\"artists\".\"cities\") AND json_type(\"artists\".\"cities\") = 'array'"
+        },
+        "embedding_json_array": {
+          "name": "embedding_json_array",
+          "value": "json_valid(\"artists\".\"embedding\") AND json_type(\"artists\".\"embedding\") = 'array'"
+        },
+        "moods_json_array": {
+          "name": "moods_json_array",
+          "value": "json_valid(\"artists\".\"moods\") AND json_type(\"artists\".\"moods\") = 'array'"
+        },
+        "genres_json_array": {
+          "name": "genres_json_array",
+          "value": "json_valid(\"artists\".\"genres\") AND json_type(\"artists\".\"genres\") = 'array'"
+        },
+        "valid_lineup": {
+          "name": "valid_lineup",
+          "value": "\"artists\".\"lineup\" IN ('Solo', 'Duo', 'Band')"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

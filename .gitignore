@@ -1,0 +1,21 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+storybook-static
+*.local
+.env
+# Local SQLite catalogue and its journal files
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
